@@ -1,0 +1,53 @@
+{
+  "prec_toxic": 0.7528089887640449,
+  "rec_toxic": 0.7613636363636364,
+  "f1_toxic": 0.7570621468926554,
+  "acc": 0.7556818181818182,
+  "macro_f1": 0.7556739305891849,
+  "tn": 66,
+  "fp": 22,
+  "fn": 21,
+  "tp": 67,
+  "predicted_toxic_share": 0.5056818181818182,
+  "model": "B3: character n-gram TF-IDF + Logistic Regression",
+  "best_params": {
+    "C": 1,
+    "fit_intercept": true,
+    "penalty": "l2",
+    "ngram_range": [
+      1,
+      3
+    ]
+  },
+  "n_features": 3620,
+  "tokenizer": "none (character n-gram)",
+  "top5_inner_cv": [
+    [
+      "{'clf__C': 1, 'clf__fit_intercept': True, 'clf__penalty': 'l2', 'vec__ngram_range': (1, 3)}",
+      0.6814
+    ],
+    [
+      "{'clf__C': 1, 'clf__fit_intercept': True, 'clf__penalty': 'l2', 'vec__ngram_range': (1, 4)}",
+      0.6793
+    ],
+    [
+      "{'clf__C': 10, 'clf__fit_intercept': True, 'clf__penalty': 'l2', 'vec__ngram_range': (1, 4)}",
+      0.6779
+    ],
+    [
+      "{'clf__C': 0.1, 'clf__fit_intercept': True, 'clf__penalty': 'l2', 'vec__ngram_range': (1, 3)}",
+      0.6745
+    ],
+    [
+      "{'clf__C': 10, 'clf__fit_intercept': True, 'clf__penalty': 'l2', 'vec__ngram_range': (1, 3)}",
+      0.6738
+    ]
+  ],
+  "seed": 42,
+  "scoring": "f1_macro",
+  "n_train": 1472,
+  "n_test": 176,
+  "python": "3.13.18",
+  "sklearn": "1.9.1",
+  "pandas": "3.0.5"
+}

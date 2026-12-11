@@ -1,0 +1,79 @@
+{
+  "prec_toxic": 0.7978723404255319,
+  "rec_toxic": 0.8522727272727273,
+  "f1_toxic": 0.8241758241758241,
+  "acc": 0.8181818181818182,
+  "macro_f1": 0.8179702650290885,
+  "tn": 69,
+  "fp": 19,
+  "fn": 13,
+  "tp": 75,
+  "predicted_toxic_share": 0.5340909090909091,
+  "seed": 42,
+  "train_seconds": 219.1,
+  "model": "M2: XLM-RoBERTa base fine-tune",
+  "hf_model": "FacebookAI/xlm-roberta-base",
+  "preprocessing": "raw",
+  "best_params": {
+    "lr": 2e-05,
+    "epochs": 4,
+    "batch_size": 16,
+    "max_len": 128,
+    "weight_decay": 0.01,
+    "warmup": 0.1
+  },
+  "selection_log": "manual",
+  "dev_frac": 0.1,
+  "scoring": "dev macro-F1",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "seed_summary": {
+    "prec_toxic": {
+      "mean": 0.7754376632773318,
+      "sd": 0.020636853419087442
+    },
+    "rec_toxic": {
+      "mean": 0.7909090909090909,
+      "sd": 0.04444910730819987
+    },
+    "f1_toxic": {
+      "mean": 0.7825173930175642,
+      "sd": 0.025255373468796877
+    },
+    "acc": {
+      "mean": 0.7806818181818181,
+      "sd": 0.022224553654099956
+    },
+    "macro_f1": {
+      "mean": 0.7804958462725065,
+      "sd": 0.022254579236675884
+    },
+    "fp": {
+      "mean": 20.2,
+      "sd": 2.588435821108957
+    },
+    "fn": {
+      "mean": 18.4,
+      "sd": 3.9115214431215892
+    }
+  },
+  "n_truncated": {
+    "train": 0,
+    "test": 0
+  },
+  "n_train": 1472,
+  "n_test": 176,
+  "device": "mps",
+  "python": "3.12.16",
+  "sklearn": "1.9.1",
+  "pandas": "3.1.1",
+  "torch": "2.15.0",
+  "transformers": "5.23.0",
+  "cuda": null,
+  "gpu": null
+}

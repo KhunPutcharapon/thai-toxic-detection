@@ -1,15 +1,15 @@
-"""เทียบหลายโมเดลพร้อมกันบนชุดทดสอบเดียวกัน (ค่าเริ่มต้น: B0, B1, M3)
+"""เทียบหลายโมเดลพร้อมกันบนชุดทดสอบเดียวกัน (ค่าเริ่มต้น: B1, B2, B3, M1, M2, M3 — ตัวที่ยังไม่มีผลจะถูกข้าม)
 ต่อยอดจาก compare.py (ซึ่งเทียบทีละ 2 ตัว) — ใช้ไฟล์ผลชุดเดียวกัน (metrics.json + predictions.csv)
 
 แสดง:
-  1) ตารางเมตริกทุกโมเดลเรียงข้างกัน (+ mean ± SD ข้าม seed ถ้ามี เช่น M3)
+  1) ตารางเมตริกทุกโมเดลเรียงข้างกัน (+ mean ± SD ข้าม seed ถ้ามี เช่น M1)
   2) false positive rate บนทวีต non-toxic (ตอบ H2: คำหยาบแต่ไม่ toxic)
   3) เทียบทีละคู่ทุกคู่: McNemar exact + bootstrap 95% CI
      + ปรับ p ด้วย Holm-Bonferroni เพราะทดสอบหลายคู่พร้อมกัน (กันการเจอ "นัยสำคัญ" โดยบังเอิญ)
   4) ทวีตที่แต่ละโมเดลทายผิด ซ้อนกันแค่ไหน (ผิดทุกตัว / ผิดเฉพาะตัว) — ใช้เลือกตัวอย่างทำ error analysis
 
-วิธีรัน:  python compare_all.py                                  (B0, B1, M3)
-          python compare_all.py --runs results/b1 results/m3     (เลือกเอง)
+วิธีรัน:  python compare_all.py                                  (B1, B2, B3, M1, M2, M3)
+          python compare_all.py --runs results/b1 results/m1     (เลือกเอง)
 ผลบันทึก: results/compare_all.json            ตัวเลขทั้งหมด (ไว้ให้โค้ดอ่านต่อ)
           results/compare_all_table.csv       ตารางเมตริก โมเดลละคอลัมน์ (ก๊อปลงรายงาน / เปิดใน Excel)
           results/compare_all_pairwise.csv    ตารางเทียบทีละคู่ (McNemar, CI, Holm)
@@ -46,11 +46,19 @@ def holm(pvals):
     return adj
 
 
+# ค่าเริ่มต้น: traditional 3 ตัว (B1 TF-IDF+LR, B2 TF-IDF+SVM, B3 char n-gram+LR) + Transformer 3 ตัว
+DEFAULT_RUNS = ("b1", "b2", "b3", "m1", "m2_lr2e-5", "m3")   # M2 ใช้รอบ lr 2e-5 (ดู README)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=Path, nargs="+",
-                    default=[config.RESULTS_DIR / n for n in ("b0", "b1", "m3")])
+                    default=[config.RESULTS_DIR / n for n in DEFAULT_RUNS])
     args = ap.parse_args()
+    missing = [p for p in args.runs if not (p / "predictions.csv").exists()]
+    for p in missing:
+        print(f"⚠ ข้าม {p.name.upper()} — ยังไม่มีผลใน {p}/")
+    args.runs = [p for p in args.runs if p not in missing]
     names = [p.name.upper() for p in args.runs]
 
     # --- อ่านผล และจับคู่ทีละทวีตตามลำดับของโมเดลแรก (ต้องเป็นชุดทดสอบเดียวกันเป๊ะ) ---
@@ -77,7 +85,7 @@ def main():
     out["metrics"] = {n: {k: m[k] for k, _ in METRIC_NAMES + [("fp", ""), ("fn", "")]}
                       for n, (m, _) in zip(names, runs)}
 
-    # mean ± SD ข้าม seed (มีเฉพาะโมเดลที่รันหลาย seed เช่น M3)
+    # mean ± SD ข้าม seed (มีเฉพาะโมเดลที่รันหลาย seed เช่น M1)
     for n, (m, _) in zip(names, runs):
         if "seed_summary" in m:
             s = m["seed_summary"]

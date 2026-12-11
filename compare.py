@@ -1,7 +1,7 @@
-"""เทียบผลสองโมเดลบนชุดทดสอบเดียวกัน ทีละทวีต (เช่น B1 กับ M3)
+"""เทียบผลสองโมเดลบนชุดทดสอบเดียวกัน ทีละทวีต (เช่น B1 กับ M1)
 แต่ละโฟลเดอร์ผลต้องมี metrics.json และ predictions.csv (บันทึกด้วย src.evaluate.save_run)
 
-วิธีรัน:  python compare.py --a results/b1 --b results/m3
+วิธีรัน:  python compare.py --a results/b1 --b results/m1
 """
 import argparse
 import json
@@ -25,7 +25,7 @@ def load_run(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--a", type=Path, default=config.RESULTS_DIR / "b1")
-    ap.add_argument("--b", type=Path, default=config.RESULTS_DIR / "m3")
+    ap.add_argument("--b", type=Path, default=config.RESULTS_DIR / "m1")
     args = ap.parse_args()
     name_a, name_b = args.a.name.upper(), args.b.name.upper()
 

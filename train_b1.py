@@ -1,5 +1,5 @@
 """B1: TF-IDF + Logistic Regression
-เปลี่ยนจาก B0 แค่ตัวแปลงข้อความเป็นตัวเลข (CountVectorizer -> TfidfVectorizer) ส่วนอื่นเหมือนกันทุกอย่าง
+baseline หลักของกลุ่ม traditional: ตัดคำ Deepcut + TF-IDF ระดับคำ + Logistic Regression
 
 วิธีรัน:  python train_b1.py          -> results/b1/
 """

@@ -1,0 +1,149 @@
+W1212 01:48:32.087000 37205 venv_m3/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+[โมเดล] M2: XLM-RoBERTa base fine-tune  (FacebookAI/xlm-roberta-base)
+[ข้อมูล] ชุดฝึก 1472 ทวีต / ชุดทดสอบ 176 ทวีต
+[อุปกรณ์] mps
+[tokenizer] ตัวอย่าง: ['▁', 'จะไม่', 'ไปดู', 'เพราะ', 'ติ', '่ง', 'ป', 'ล', 'วก', 'ๆ', 'นี่', 'แหละ', 'ค่ะ', '▁', 'หอย']
+[tokenizer] ทวีตที่ยาวเกิน 128 token: ชุดฝึก 0 / ชุดทดสอบ 0
+[refit] seed=42  lr=2e-05  epochs=4  บนชุดฝึกทั้งหมด 1472 ทวีต
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9173.83it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    epoch=1  train_loss=0.6893
+    epoch=2  train_loss=0.6230
+    epoch=3  train_loss=0.5302
+    epoch=4  train_loss=0.4569
+  macro-F1 0.818  acc 0.818  FP 19  FN 13  (219.1s)
+[refit] seed=43  lr=2e-05  epochs=4  บนชุดฝึกทั้งหมด 1472 ทวีต
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9844.02it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    epoch=1  train_loss=0.7013
+    epoch=2  train_loss=0.6836
+    epoch=3  train_loss=0.6045
+    epoch=4  train_loss=0.5174
+  macro-F1 0.767  acc 0.767  FP 17  FN 24  (221.7s)
+[refit] seed=44  lr=2e-05  epochs=4  บนชุดฝึกทั้งหมด 1472 ทวีต
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8500.63it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    epoch=1  train_loss=0.6723
+    epoch=2  train_loss=0.5764
+    epoch=3  train_loss=0.4882
+    epoch=4  train_loss=0.4158
+  macro-F1 0.778  acc 0.778  FP 20  FN 19  (224.4s)
+[refit] seed=45  lr=2e-05  epochs=4  บนชุดฝึกทั้งหมด 1472 ทวีต
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 8953.84it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    epoch=1  train_loss=0.6906
+    epoch=2  train_loss=0.5782
+    epoch=3  train_loss=0.4783
+    epoch=4  train_loss=0.3818
+  macro-F1 0.778  acc 0.778  FP 21  FN 18  (224.5s)
+[refit] seed=46  lr=2e-05  epochs=4  บนชุดฝึกทั้งหมด 1472 ทวีต
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10460.27it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.bias     | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+classifier.dense.weight     | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.out_proj.bias    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    epoch=1  train_loss=0.6876
+    epoch=2  train_loss=0.6113
+    epoch=3  train_loss=0.5350
+    epoch=4  train_loss=0.4790
+  macro-F1 0.761  acc 0.761  FP 24  FN 18  (224.0s)
+
+=== M2 บนชุดทดสอบ 176 ทวีต (seed 42) ===
+confusion matrix: TN=69 FP=19 FN=13 TP=75  (ทายว่า toxic 53%, ความจริง 50%)
+  precision(toxic)  0.798
+  recall(toxic)     0.852
+  F1(toxic)         0.824
+  accuracy          0.818
+  macro-F1          0.818
+
+=== mean ± SD จาก 5 seeds ===
+  precision(toxic)  0.775 ± 0.021
+  recall(toxic)     0.791 ± 0.044
+  F1(toxic)         0.783 ± 0.025
+  accuracy          0.781 ± 0.022
+  macro-F1          0.780 ± 0.022
+  FP                20.2 ± 2.6
+
+บันทึกผลใน /Users/bew/Desktop/CS374(NLP)_Project/thai-toxic-detection/results/m2_lr2e-5/  -> ต่อด้วย: python compare.py --a results/b1 --b results/m2_lr2e-5

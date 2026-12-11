@@ -1,0 +1,28 @@
+{
+  "prec_toxic": 0.5,
+  "rec_toxic": 1.0,
+  "f1_toxic": 0.6666666666666666,
+  "acc": 0.5,
+  "macro_f1": 0.3333333333333333,
+  "tn": 0,
+  "fp": 88,
+  "fn": 0,
+  "tp": 88,
+  "predicted_toxic_share": 1.0,
+  "seed": 45,
+  "train_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.698212835451831
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6834784156602361
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.696435233173163
+    }
+  ],
+  "train_seconds": 174.1
+}

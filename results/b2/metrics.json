@@ -1,0 +1,49 @@
+{
+  "prec_toxic": 0.7037037037037037,
+  "rec_toxic": 0.6477272727272727,
+  "f1_toxic": 0.6745562130177515,
+  "acc": 0.6875,
+  "macro_f1": 0.6870048824651599,
+  "tn": 64,
+  "fp": 24,
+  "fn": 31,
+  "tp": 57,
+  "predicted_toxic_share": 0.4602272727272727,
+  "model": "B2: TF-IDF + Linear SVM",
+  "best_params": {
+    "C": 10,
+    "fit_intercept": true,
+    "penalty": "l1"
+  },
+  "n_features": 245,
+  "tokenizer": "deepcut",
+  "top5_inner_cv": [
+    [
+      "{'clf__C': 10, 'clf__fit_intercept': True, 'clf__penalty': 'l1'}",
+      0.5949
+    ],
+    [
+      "{'clf__C': 1, 'clf__fit_intercept': True, 'clf__penalty': 'l2'}",
+      0.5949
+    ],
+    [
+      "{'clf__C': 0.01, 'clf__fit_intercept': True, 'clf__penalty': 'l2'}",
+      0.5935
+    ],
+    [
+      "{'clf__C': 10, 'clf__fit_intercept': True, 'clf__penalty': 'l2'}",
+      0.5929
+    ],
+    [
+      "{'clf__C': 0.1, 'clf__fit_intercept': True, 'clf__penalty': 'l2'}",
+      0.5928
+    ]
+  ],
+  "seed": 42,
+  "scoring": "f1_macro",
+  "n_train": 1472,
+  "n_test": 176,
+  "python": "3.9.6",
+  "sklearn": "1.6.1",
+  "pandas": "2.3.3"
+}
